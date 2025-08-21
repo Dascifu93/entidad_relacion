@@ -1,0 +1,48 @@
+Table users {
+  id serial [pk]
+  username varchar [unique] 
+  email varchar
+  name varchar 
+}
+
+Table posts {
+  id serial [pk]
+  user_id int 
+  title varchar
+  body text
+  created_at timestamp
+}
+
+Table perfil_usuario {
+  id serial [pk]
+  user_name varchar
+  biografia text
+  fecha_nacimiento date
+  foto_perfil varchar
+}
+
+Table post_especial {
+  id serial [pk]
+  user_id int  
+  title varchar
+  body text
+  created_at timestamp
+}
+//TABLA CON USER
+Table user_name {
+  id serial [pk]
+  user_name varchar
+  title varchar
+  created_at timestamp
+  name varchar 
+}
+
+//RELACIONES CON LA TABLA USERS
+Ref: posts.user_id > users.id
+Ref: post_especial.user_id > users.id
+Ref: perfil_usuario.user_name > users.username
+Ref: user_name.user_name > users.username
+Ref: user_name.name > users.name
+
+
+
